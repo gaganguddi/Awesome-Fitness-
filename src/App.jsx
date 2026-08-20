@@ -4,7 +4,9 @@ import { useId, useState } from 'react'
 
 const enquiryUrl = 'https://gym.geteasysoftware.com/awesome_fitness_club/webapp/enquiry.php?branch_id=UzN4eE9JUEUzaUltOERvTTJKVVNGUT09'
 const mapUrl = 'https://maps.app.goo.gl/XQKS3GDrca44eJQu8'
+const mapEmbedUrl = 'https://maps.google.com/maps?q=Vidyanagara+Main+Rd,+LIC+Colony,+Vidyanagar,+Davangere,+Karnataka+577005&hl=en&z=16&output=embed'
 const instagramUrl = 'https://www.instagram.com/awesome_fitness_club/?hl=en'
+const whatsappUrl = `https://wa.me/918660588875?text=${encodeURIComponent("Hi! I'm interested in learning more about Awesome Fitness Club membership.")}`
 
 const transformations = Array.from({ length: 6 }, (_, index) => `/images/image${index + 1}.jpg`)
 const reels = Array.from({ length: 5 }, (_, index) => `/videos/reel${index + 1}.mp4`)
@@ -136,12 +138,39 @@ function Reviews() {
 
 function Footer() {
   return <footer id="location" className="border-t border-white/[.08] py-16"><div className="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-[1fr_1.2fr] lg:px-8"><div><img src="/logo.png" alt="Awesome Fitness Club" className="h-24 w-24 object-contain" /><h2 className="mt-5 text-3xl font-black italic uppercase leading-none">Your next level<br /><span className="text-electric">starts here.</span></h2><a href={enquiryUrl} className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-white hover:text-electric">Enquire about membership <ArrowRight size={16} /></a><a href={instagramUrl} target="_blank" rel="noreferrer" className="mt-8 flex w-fit items-center gap-3 text-sm font-bold text-zinc-400 transition hover:text-electric"><Instagram size={21} />Follow us on Instagram</a></div>
-    <a href={mapUrl} target="_blank" rel="noreferrer" className="group relative min-h-[300px] overflow-hidden rounded-2xl border border-white/10 bg-[#171c23] p-7"><div className="absolute inset-0 opacity-30 [background-image:linear-gradient(rgba(255,255,255,.12)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.12)_1px,transparent_1px)] [background-size:32px_32px]" /><div className="relative flex h-full flex-col justify-between"><MapPin className="h-11 w-11 text-electric" fill="currentColor" /><div><p className="text-xs font-extrabold uppercase tracking-[.2em] text-electric">Find the club</p><address className="mt-3 max-w-md text-lg font-bold not-italic leading-7">Vidyanagara Main Rd, LIC Colony, Vidyanagar, Davangere, Karnataka 577005 <span className="text-zinc-400">(Above Cafe Coffee Day)</span></address><span className="mt-5 inline-flex items-center gap-2 text-sm font-bold underline decoration-electric underline-offset-4">Open in Google Maps <ArrowRight size={16} className="transition group-hover:translate-x-1" /></span></div></div></a>
+    <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#171c23]">
+      <div className="relative min-h-[300px]">
+        <iframe src={mapEmbedUrl} title="Awesome Fitness Club on Google Maps" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen className="absolute inset-0 h-full w-full border-0 grayscale-[.15] contrast-[1.05]" />
+      </div>
+      <div className="border-t border-white/10 p-7">
+        <div className="flex items-start gap-4">
+          <MapPin className="mt-1 h-8 w-8 shrink-0 text-electric" fill="currentColor" />
+          <div>
+            <p className="text-xs font-extrabold uppercase tracking-[.2em] text-electric">Find the club</p>
+            <address className="mt-3 max-w-md text-lg font-bold not-italic leading-7">Vidyanagara Main Rd, LIC Colony, Vidyanagar, Davangere, Karnataka 577005 <span className="text-zinc-400">(Above Cafe Coffee Day)</span></address>
+            <a href={mapUrl} target="_blank" rel="noreferrer" className="group mt-5 inline-flex items-center gap-2 text-sm font-bold underline decoration-electric underline-offset-4 transition hover:text-electric">Open in Google Maps <ArrowRight size={16} className="transition group-hover:translate-x-1" /></a>
+          </div>
+        </div>
+      </div>
+    </div>
   </div><p className="mx-auto mt-14 max-w-7xl px-5 text-xs text-zinc-600 lg:px-8">© {new Date().getFullYear()} Awesome Fitness Club. Make yourself awesome.</p></footer>
 }
 
+function InstagramIcon() { return <svg viewBox="0 0 24 24" aria-hidden="true" className="h-7 w-7 fill-current"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z" /></svg> }
+
 function WhatsAppIcon() { return <svg viewBox="0 0 32 32" aria-hidden="true" className="h-7 w-7 fill-current"><path d="M16.02 3.2A12.69 12.69 0 0 0 5.13 22.4L3.2 28.8l6.56-1.88a12.79 12.79 0 1 0 6.26-23.72Zm0 22.88a10.1 10.1 0 0 1-5.15-1.4l-.37-.22-3.9 1.12 1.15-3.79-.24-.4a10.13 10.13 0 1 1 8.5 4.69Zm5.55-7.6c-.3-.15-1.76-.87-2.04-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.95 1.16-.17.2-.35.22-.65.08-1.77-.88-2.94-1.56-4.1-3.54-.31-.53.3-.49.88-1.63.1-.2.05-.37-.03-.52-.08-.15-.67-1.6-.91-2.19-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.08-.8.37-.27.3-1.05 1.02-1.05 2.49s1.08 2.89 1.23 3.08c.15.2 2.13 3.25 5.15 4.56.72.31 1.28.5 1.72.64.72.22 1.38.19 1.9.12.58-.08 1.76-.72 2.01-1.42.25-.69.25-1.29.18-1.41-.07-.13-.27-.2-.57-.35Z" /></svg> }
 
-function WhatsApp() { return <a href="https://wa.me/" target="_blank" rel="noreferrer" aria-label="Chat with us on WhatsApp" className="group fixed bottom-6 right-6 z-50 grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-lg shadow-black/40 transition hover:scale-110"><span className="pointer-events-none absolute right-[68px] whitespace-nowrap rounded-lg bg-white px-3 py-2 text-xs font-bold text-ink opacity-0 shadow-lg transition group-hover:opacity-100">Chat with us!</span><WhatsAppIcon /></a> }
+function FloatingSocial() {
+  return <div className="fixed bottom-4 right-4 z-50 flex flex-col gap-2 sm:bottom-6 sm:right-6 sm:gap-3">
+    <a href={instagramUrl} target="_blank" rel="noreferrer" aria-label="Follow us on Instagram" className="group relative grid h-11 w-11 place-items-center rounded-full bg-gradient-to-br from-[#f9ce34] via-[#ee2a7b] to-[#6228d7] text-white shadow-lg shadow-black/40 transition hover:scale-110 sm:h-14 sm:w-14 [&_svg]:h-5 [&_svg]:w-5 sm:[&_svg]:h-7 sm:[&_svg]:w-7">
+      <span className="pointer-events-none absolute right-[52px] hidden whitespace-nowrap rounded-lg bg-white px-3 py-2 text-xs font-bold text-ink opacity-0 shadow-lg transition group-hover:opacity-100 sm:right-[68px] sm:block">Follow us!</span>
+      <InstagramIcon />
+    </a>
+    <a href={whatsappUrl} target="_blank" rel="noreferrer" aria-label="Chat with us on WhatsApp" className="group relative grid h-11 w-11 place-items-center rounded-full bg-[#25D366] text-white shadow-lg shadow-black/40 transition hover:scale-110 sm:h-14 sm:w-14 [&_svg]:h-5 [&_svg]:w-5 sm:[&_svg]:h-7 sm:[&_svg]:w-7">
+      <span className="pointer-events-none absolute right-[52px] hidden whitespace-nowrap rounded-lg bg-white px-3 py-2 text-xs font-bold text-ink opacity-0 shadow-lg transition group-hover:opacity-100 sm:right-[68px] sm:block">Chat with us!</span>
+      <WhatsAppIcon />
+    </a>
+  </div>
+}
 
-export default function App() { return <><Navbar /><main><Hero /><Transformations /><Reels /><Facilities /><Reviews /></main><Footer /><WhatsApp /></> }
+export default function App() { return <><Navbar /><main><Hero /><Transformations /><Reels /><Facilities /><Reviews /></main><Footer /><FloatingSocial /></> }
